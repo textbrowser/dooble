@@ -91,7 +91,7 @@ class swifty: public QNetworkAccessManager
   QString m_newest_version;
   QString m_search_for_string;
   QUrl m_url;
-  const static int MAXIMUM = 5000;
+  const int static MAXIMUM = 5000;
 
   void notify(void)
   {
