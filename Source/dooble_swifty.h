@@ -30,7 +30,6 @@
 
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
-#include <QPointer>
 
 class swifty: public QNetworkAccessManager
 {
@@ -49,8 +48,6 @@ class swifty: public QNetworkAccessManager
 
   ~swifty()
   {
-    if(m_reply)
-      m_reply->abort();
   }
 
   QString newest_version(void) const
@@ -61,13 +58,11 @@ class swifty: public QNetworkAccessManager
  public slots:
   void slot_download()
   {
-    m_buffer.clear();
+    foreach(auto reply, findChildren<QNetworkReply *> ())
+      if(reply)
+	reply->deleteLater();
 
-    if(m_reply)
-      {
-	m_reply->deleteLater();
-	m_reply = nullptr;
-      }
+    m_buffer.clear();
 
     if(m_current_version.isEmpty() ||
        m_search_for_string.isEmpty() ||
@@ -78,12 +73,13 @@ class swifty: public QNetworkAccessManager
 	return;
       }
 
-    m_reply = get(QNetworkRequest(m_url));
-    connect(m_reply,
+    auto reply = get(QNetworkRequest(m_url));
+
+    connect(reply,
 	    SIGNAL(finished(void)),
 	    this,
 	    SLOT(slot_finished(void)));
-    connect(m_reply,
+    connect(reply,
 	    SIGNAL(readyRead(void)),
 	    this,
 	    SLOT(slot_ready_read(void)));
@@ -91,7 +87,6 @@ class swifty: public QNetworkAccessManager
 
  private:
   QByteArray m_buffer;
-  QPointer<QNetworkReply> m_reply;
   QString m_current_version;
   QString m_newest_version;
   QString m_search_for_string;
@@ -116,7 +111,7 @@ class swifty: public QNetworkAccessManager
 
 	if(version.isEmpty())
 	  {
-	    qDebug() << "Empty version discovered by swifty.";
+	    qDebug() << tr("Empty version discovered by swifty.");
 	    return;
 	  }
 
@@ -133,25 +128,25 @@ class swifty: public QNetworkAccessManager
  private slots:
   void slot_finished(void)
   {
-    notify();
+    foreach(auto reply, findChildren<QNetworkReply *> ())
+      if(reply)
+	reply->deleteLater();
 
-    if(m_reply)
-      {
-	m_reply->deleteLater();
-	m_reply = nullptr;
-      }
+    notify();
   }
 
   void slot_ready_read(void)
   {
-    if(!m_reply)
+    auto reply = qobject_cast<QNetworkReply *> (sender());
+
+    if(!reply)
       return;
 
-    while(MAXIMUM > m_buffer.length() && m_reply->bytesAvailable() > 0)
-      m_buffer.append(m_reply->readAll());
+    while(MAXIMUM > m_buffer.length() && reply->bytesAvailable() > 0)
+      m_buffer.append(reply->readAll());
 
     if(MAXIMUM > m_buffer.length())
-      m_reply->abort();
+      reply->abort();
   }
 
  signals:
