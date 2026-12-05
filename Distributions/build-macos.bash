@@ -57,6 +57,6 @@ then
     exit 1
 fi
 
-mv Dooble.dmg Dooble-2026.10.17_Universal.dmg
+mv Dooble.dmg Dooble-2026.12.25_Universal.dmg
 make distclean 1>/dev/null 2>/dev/null
 rm -fr ./Dooble.d
