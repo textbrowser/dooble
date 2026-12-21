@@ -3043,8 +3043,8 @@ void dooble_settings::slot_apply(void)
 	  dooble::s_cryptography->set_authenticated(false);
 	  dooble::s_cryptography->set_keys
 	    (authentication_key, encryption_key, ok);
-	  dooble_cryptography::memzero(authentication_key);
-	  dooble_cryptography::memzero(encryption_key);
+	  dooble_cryptography::memzero(authentication_key, true);
+	  dooble_cryptography::memzero(encryption_key, true);
 	  emit dooble_credentials_authenticated(false);
 	}
       else
@@ -3799,15 +3799,15 @@ void dooble_settings::slot_pbkdf2_future_finished(void)
 
 		  dooble::s_cryptography->set_keys
 		    (authentication_key, encryption_key, ok);
-		  dooble_cryptography::memzero(authentication_key);
-		  dooble_cryptography::memzero(encryption_key);
+		  dooble_cryptography::memzero(authentication_key, true);
+		  dooble_cryptography::memzero(encryption_key, true);
 		  m_ui.reset_credentials->setEnabled(true);
 		  emit dooble_credentials_created();
 		}
 	      else
 		{
-		  dooble_cryptography::memzero(authentication_key);
-		  dooble_cryptography::memzero(encryption_key);
+		  dooble_cryptography::memzero(authentication_key, true);
+		  dooble_cryptography::memzero(encryption_key, true);
 		  remove_setting("authentication_iteration_count");
 		  remove_setting("authentication_salt");
 		  remove_setting("authentication_salted_password");
@@ -4900,8 +4900,8 @@ void dooble_settings::slot_reset_credentials(void)
   dooble::s_cryptography->set_cipher_type("AES-256");
   dooble::s_cryptography->set_hash_type("SHA3-512");
   dooble::s_cryptography->set_keys(authentication_key, encryption_key, ok);
-  dooble_cryptography::memzero(authentication_key);
-  dooble_cryptography::memzero(encryption_key);
+  dooble_cryptography::memzero(authentication_key, true);
+  dooble_cryptography::memzero(encryption_key, true);
   emit dooble_credentials_authenticated(false);
   QApplication::restoreOverrideCursor();
 }

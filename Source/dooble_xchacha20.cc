@@ -63,7 +63,7 @@ dooble_xchacha20::dooble_xchacha20(const QByteArray &key)
 
 dooble_xchacha20::~dooble_xchacha20()
 {
-  dooble_cryptography::memzero(m_key);
+  dooble_cryptography::memzero(m_key, false);
 #ifdef DOOBLE_MMAN_PRESENT
   munlock(m_key.constData(), static_cast<size_t> (m_key.length()));
 #endif
@@ -295,7 +295,7 @@ void dooble_xchacha20::set_key(const QByteArray &key)
 #ifdef DOOBLE_MMAN_PRESENT
   munlock(m_key.constData(), static_cast<size_t> (m_key.length()));
 #endif
-  dooble_cryptography::memzero(m_key);
+  dooble_cryptography::memzero(m_key, true);
   m_key = key.mid(0, 32);
 
   if(m_key.length() < m_key_length)

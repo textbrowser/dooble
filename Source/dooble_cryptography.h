@@ -61,8 +61,8 @@ class dooble_cryptography: public QObject
   bool as_plaintext(void) const;
   bool authenticated(void) const;
   static bool memcmp(const QByteArray &a, const QByteArray &b);
-  static void memzero(QByteArray &bytes);
-  static void memzero(QString &text);
+  static void memzero(QByteArray &bytes, const bool clear);
+  static void memzero(QString &text, const bool clear);
 
   template<class T> static void memzero(QVector<T> &vector)
   {

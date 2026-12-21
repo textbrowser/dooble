@@ -721,7 +721,7 @@ gpgme_error_t dooble::peekaboo_passphrase(void *hook,
 
   if(!ok || passphrase.isEmpty())
     {
-      dooble_cryptography::memzero(passphrase);
+      dooble_cryptography::memzero(passphrase, true);
       return GPG_ERR_NO_PASSPHRASE;
     }
 
@@ -730,7 +730,7 @@ gpgme_error_t dooble::peekaboo_passphrase(void *hook,
 		     passphrase.toUtf8().constData(),
 		     static_cast<size_t> (passphrase.toUtf8().length())));
   gpgme_io_writen(fd, "\n", static_cast<size_t> (1));
-  dooble_cryptography::memzero(passphrase);
+  dooble_cryptography::memzero(passphrase, true);
   return GPG_ERR_NO_ERROR;
 }
 #endif
@@ -3781,7 +3781,7 @@ void dooble::slot_authenticate(void)
 					 hash_type_index,
 					 iteration_count,
 					 1024));
-	  dooble_cryptography::memzero(text);
+	  dooble_cryptography::memzero(text, true);
 
 	  switch(hash_type_index)
 	    {
@@ -3827,7 +3827,7 @@ void dooble::slot_authenticate(void)
 	}
       else
 	{
-	  dooble_cryptography::memzero(text);
+	  dooble_cryptography::memzero(text, true);
 	  QApplication::processEvents();
 	  goto repeat_label;
 	}
@@ -4485,8 +4485,8 @@ void dooble::slot_pbkdf2_future_finished(void)
 	      emit dooble_credentials_authenticated(true);
 	    }
 
-	  dooble_cryptography::memzero(authentication_key);
-	  dooble_cryptography::memzero(encryption_key);
+	  dooble_cryptography::memzero(authentication_key, true);
+	  dooble_cryptography::memzero(encryption_key, true);
 	}
     }
 }

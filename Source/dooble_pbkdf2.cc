@@ -58,7 +58,7 @@ dooble_pbkdf2::dooble_pbkdf2
 
 dooble_pbkdf2::~dooble_pbkdf2()
 {
-  dooble_cryptography::memzero(m_password);
+  dooble_cryptography::memzero(m_password, true);
 }
 
 QByteArray dooble_pbkdf2::salt(void) const

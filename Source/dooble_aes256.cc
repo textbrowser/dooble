@@ -162,7 +162,7 @@ dooble_aes256::dooble_aes256(const QByteArray &key):dooble_block_cipher(key)
 
 dooble_aes256::~dooble_aes256()
 {
-  dooble_cryptography::memzero(m_key);
+  dooble_cryptography::memzero(m_key, false);
   dooble_ui_utilities::memset(m_round_key, 0, sizeof(m_round_key));
   dooble_ui_utilities::memset(m_state, 0, sizeof(m_state));
 #ifdef DOOBLE_MMAN_PRESENT
@@ -684,7 +684,7 @@ void dooble_aes256::set_key(const QByteArray &key)
   munlock(m_round_key, sizeof(m_round_key));
   munlock(m_state, sizeof(m_state));
 #endif
-  dooble_cryptography::memzero(m_key);
+  dooble_cryptography::memzero(m_key, true);
   m_key = key.mid(0, 32);
 
   if(m_key.length() < m_key_length)

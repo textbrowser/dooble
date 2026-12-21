@@ -40,6 +40,7 @@
 	  <li>Corrected dooble_cryptography::memcmp(): compare
 	    the sizes of the original byte arrays. Also replaced quint64 with quint8.</li>
 	  <li>New swifty version-download file.</li>
+	  <li>Optionally clear the container in dooble_cryptography::memzero() as we may need its length for munlock().</li>
 	  <li>Populate table items in Accepted / Blocked Domains after authentication if the table is visible.</li>
 	  <li>Prefer QDir()::mkpath() instead of QDir::mkdir().</li>
 	  <li>Removed CocoaInitializer from MacOS.</li>

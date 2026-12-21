@@ -572,7 +572,7 @@ dooble_threefish256::dooble_threefish256(const QByteArray &key):
 
 dooble_threefish256::~dooble_threefish256()
 {
-  dooble_cryptography::memzero(m_key);
+  dooble_cryptography::memzero(m_key, false);
 #ifdef DOOBLE_MMAN_PRESENT
   munlock(m_key.constData(), static_cast<size_t> (m_key.length()));
 #endif

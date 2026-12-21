@@ -68,8 +68,8 @@ dooble_cryptography::dooble_cryptography
     {
       m_as_plaintext = true;
       m_authenticated = true;
-      memzero(m_authentication_key);
-      memzero(m_encryption_key);
+      memzero(m_authentication_key, true);
+      memzero(m_encryption_key, true);
       ok = false;
     }
 #ifdef DOOBLE_MMAN_PRESENT
@@ -108,8 +108,8 @@ dooble_cryptography::dooble_cryptography(const QString &cipher_type,
 
 dooble_cryptography::~dooble_cryptography()
 {
-  memzero(m_authentication_key);
-  memzero(m_encryption_key);
+  memzero(m_authentication_key, false);
+  memzero(m_encryption_key, false);
 #ifdef DOOBLE_MMAN_PRESENT
   munlock(m_authentication_key.constData(),
 	  static_cast<size_t> (m_authentication_key.length()));
@@ -305,20 +305,20 @@ void dooble_cryptography::authenticate(const QByteArray &salt,
   m_authenticated = dooble_cryptography::memcmp(hash, salted_password);
 }
 
-void dooble_cryptography::memzero(QByteArray &bytes)
+void dooble_cryptography::memzero(QByteArray &bytes, const bool clear)
 {
   for(auto &&i : bytes)
     i = 0;
 
-  bytes.clear();
+  clear ? bytes.clear() : (void) 0;
 }
 
-void dooble_cryptography::memzero(QString &text)
+void dooble_cryptography::memzero(QString &text, const bool clear)
 {
   for(auto &&i : text)
     i = QChar(0);
 
-  text.clear();
+  clear ? text.clear() : (void) 0;
 }
 
 void dooble_cryptography::set_authenticated(bool state)
@@ -359,8 +359,8 @@ void dooble_cryptography::set_keys(const QByteArray &authentication_key,
     {
       m_as_plaintext = true;
       m_authenticated = true;
-      memzero(m_authentication_key);
-      memzero(m_encryption_key);
+      memzero(m_authentication_key, true);
+      memzero(m_encryption_key, true);
       ok = false;
     }
   else
