@@ -55,7 +55,7 @@ class dooble_ui_utilities
     if(!n || !s)
       return;
 
-    volatile auto v = static_cast<unsigned char *> (s);
+    volatile unsigned char *v = static_cast<unsigned char *> (s);
 
     if(!v)
       return;
