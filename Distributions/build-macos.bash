@@ -19,11 +19,9 @@ fi
 
 make distclean 1>/dev/null 2>/dev/null
 
-declare -a qmakes=("$HOME/Qt/6.12.0/macos/bin/qmake"
-		   "$HOME/Qt/6.8.3/macos/bin/qmake")
 qmake=""
 
-for i in "${qmakes[@]}"
+for i in $(ls -t $HOME/Qt/*/macos/bin/qmake)
 do
     qmake="$(echo $i)"
 
